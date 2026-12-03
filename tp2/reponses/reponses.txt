@@ -7,3 +7,4 @@
 1.6: ./q6.png
 1.7: la lambda existe déjà, on ne peut donc pas la recréer. d'après https://docs.aws.amazon.com/boto3/latest/reference/services/lambda/client/get_function.html
 1.8: ajout de paris.cfg
+1.9: ajout de frankfurt.cfg
