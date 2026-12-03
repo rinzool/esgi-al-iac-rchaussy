@@ -28,8 +28,10 @@ s3 = session.client("s3")
 #     },
 # )
 
-s3.upload_file(
+response = s3.upload_file(
     Filename="source_code/source_code_paris.zip",
     Bucket=BUCKET_NAME,
     Key="source_code_paris.zip",
 )
+
+print(response)
