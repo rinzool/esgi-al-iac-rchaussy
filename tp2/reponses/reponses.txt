@@ -2,3 +2,4 @@
 1.2: configuration de python+boto3 avec uv; d'après https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/create_bucket.html#
 1.3: d'après https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html
 1.4: pas d'erreur... le fichier est écrasé par le nouveau upload_file sur le bucket
+1.5: l'idée est d'avoir upload_file et create_bucket dans le même script, ajout d'une condition pour ne pas créer le bucket si il existe déjà (d'après https://www.tutorialspoint.com/article/how-to-use-boto3-and-aws-client-to-determine-whether-a-root-bucket-exists-in-s3 et https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/head_bucket.html#)
