@@ -5,3 +5,4 @@
 1.5: l'idée est d'avoir upload_file et create_bucket dans le même script, ajout d'une condition pour ne pas créer le bucket si il existe déjà (d'après https://www.tutorialspoint.com/article/how-to-use-boto3-and-aws-client-to-determine-whether-a-root-bucket-exists-in-s3 et https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/head_bucket.html#)
 
 1.6: ./q6.png
+1.7: la lambda existe déjà, on ne peut donc pas la recréer. d'après https://docs.aws.amazon.com/boto3/latest/reference/services/lambda/client/get_function.html

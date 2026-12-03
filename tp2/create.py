@@ -50,14 +50,22 @@ response = s3.upload_file(
 
 ROLE_ARN = "arn:aws:iam::815270442346:role/EsgiAlM2LambdaRChaussyParis"
 
-response = aws_lambda.create_function(
-    FunctionName='EsgiAlM2RChaussyTp2Paris',
-    Runtime='python3.13',
-    Role=ROLE_ARN,
-    Handler='lambda_function.lambda_handler',
-    Code={
-        'S3Bucket': BUCKET_NAME,
-        'S3Key': S3_KEY,
-    },
-    Tags=TAGS,
-)
+lambda_exists = False
+try:
+    aws_lambda.get_function(FunctionName='EsgiAlM2RChaussyTp2Paris')
+    lambda_exists = True
+except aws_lambda.exceptions.ResourceNotFoundException:
+    lambda_exists = False
+
+if not lambda_exists:
+    response = aws_lambda.create_function(
+        FunctionName='EsgiAlM2RChaussyTp2Paris',
+        Runtime='python3.13',
+        Role=ROLE_ARN,
+        Handler='lambda_function.lambda_handler',
+        Code={
+            'S3Bucket': BUCKET_NAME,
+            'S3Key': S3_KEY,
+        },
+        Tags=TAGS,
+    )
