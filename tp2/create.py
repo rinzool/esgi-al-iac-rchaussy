@@ -1,9 +1,24 @@
 import boto3
+import configparser
+import sys
 
-REGION = "eu-west-3"
+if len(sys.argv) != 2:
+    raise ValueError("Please provide the config path")
+
+CONFIG_PATH: str = sys.argv[1] # *.cfg
+
+
+config = configparser.ConfigParser()
+config.read(CONFIG_PATH)
+
+REGION = config["config"]["REGION"]
+BUCKET_NAME = config["config"]["BUCKET_NAME"]
+S3_KEY = config["config"]["S3_KEY"]
+FILE_PATH = config["config"]["FILE_PATH"]
+LAMBDA_ROLE_ARN = config["config"]["LAMBDA_ROLE_ARN"]
+LAMBDA_FUNCTION_NAME = config["config"]["LAMBDA_FUNCTION_NAME"]
+
 PROFILE = "esgi"
-BUCKET_NAME = "esgi-paris-al-m2-iac-rchaussy-tp2"
-
 TAGS = {
     'school': 'esgi',
     'promotion': 'al-m2',
@@ -28,7 +43,7 @@ except s3.exceptions.ClientError as e:
 
 if not bucket_exists:
     response = s3.create_bucket(
-        Bucket='esgi-paris-al-m2-iac-rchaussy-tp2',
+        Bucket=BUCKET_NAME,
         CreateBucketConfiguration={
             'LocationConstraint': REGION,
             'Tags': [{'Key': k, 'Value': v} for k, v in TAGS.items()]
@@ -37,31 +52,27 @@ if not bucket_exists:
 
     print(response)
 
-S3_KEY = "source_code_paris.zip"
-
 response = s3.upload_file(
-    Filename="source_code/source_code_paris.zip",
+    Filename=FILE_PATH,
     Bucket=BUCKET_NAME,
-    Key="source_code_paris.zip",
+    Key=S3_KEY,
 )
 
 
 ##########
 
-ROLE_ARN = "arn:aws:iam::815270442346:role/EsgiAlM2LambdaRChaussyParis"
-
 lambda_exists = False
 try:
-    aws_lambda.get_function(FunctionName='EsgiAlM2RChaussyTp2Paris')
+    aws_lambda.get_function(FunctionName=LAMBDA_FUNCTION_NAME)
     lambda_exists = True
 except aws_lambda.exceptions.ResourceNotFoundException:
     lambda_exists = False
 
 if not lambda_exists:
     response = aws_lambda.create_function(
-        FunctionName='EsgiAlM2RChaussyTp2Paris',
+        FunctionName=LAMBDA_FUNCTION_NAME,
         Runtime='python3.13',
-        Role=ROLE_ARN,
+        Role=LAMBDA_ROLE_ARN,
         Handler='lambda_function.lambda_handler',
         Code={
             'S3Bucket': BUCKET_NAME,
