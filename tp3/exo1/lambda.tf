@@ -13,7 +13,7 @@ resource "aws_lambda_function" "EsgiAlM2RChaussyTp3Exo1" {
   handler       = "app.handler"
   code_sha256   = data.archive_file.EsgiAlM2RChaussyTp3Exo1.output_base64sha256
 
-  runtime = "python3.13"
+  runtime = "python3.14"
 
   environment {
     variables = {
