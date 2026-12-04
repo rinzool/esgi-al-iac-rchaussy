@@ -1,2 +1,3 @@
 ex1-q1: initialisation du provider AWS pour terraform
 ex1-q2: création de iam.tf à partir de l'exemple de la documentation terraform
+ex1-q3: création du rôle sur AWS via terraform apply
