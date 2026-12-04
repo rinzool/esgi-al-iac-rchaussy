@@ -1,0 +1,1 @@
+ex1-q1: initialisation du provider AWS pour terraform
