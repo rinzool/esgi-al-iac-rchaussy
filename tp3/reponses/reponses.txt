@@ -2,3 +2,4 @@ ex1-q1: initialisation du provider AWS pour terraform
 ex1-q2: création de iam.tf à partir de l'exemple de la documentation terraform
 ex1-q3: création du rôle sur AWS via terraform apply
 ex1-q4: création app.py
+ex1-q5: création du fichier lambda.tf à partir de l'exemple de la documentation terraform, mise à niveau du .terraform.lock.hcl avec terraform init -upgrade, création de la lambda sur AWS via terraform apply
