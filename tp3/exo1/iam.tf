@@ -16,10 +16,4 @@ resource "aws_iam_role" "EsgiAlM2LambdaRChaussyTp3Exo1" {
       },
     ]
   })
-
-  tags = {
-    school    = "esgi",
-    promotion = "al-m2",
-    user      = "RChaussy",
-  }
 }

@@ -21,12 +21,4 @@ resource "aws_lambda_function" "EsgiAlM2RChaussyTp3Exo1" {
       LOG_LEVEL   = "info"
     }
   }
-
-  tags = {
-    Environment = "production"
-    Application = "EsgiAlM2RChaussyTp3Exo1"
-    school = "esgi",
-    promotion = "al-m2",
-    user = "RChaussy",
-  }
 }
